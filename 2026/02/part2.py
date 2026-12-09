@@ -12,7 +12,11 @@ def main():
     with open("input") as f:
         for line in f:
             line = line.strip()
-            for c in sorted(line, key=lambda x: (WAYPOINTS[1:] + WAYPOINTS[:1]).index(x), reverse=True):
+            for c in sorted(
+                line,
+                key=lambda x: (WAYPOINTS[1:] + WAYPOINTS[:1]).index(x),
+                reverse=True,
+            ):
                 idx = WAYPOINTS.find(c)
                 steps = (idx - cur_idx) % len(WAYPOINTS)
                 if steps == 0:
